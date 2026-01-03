@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Abriendo Roblox...</title>
+    <style>
+        body { background-color: #1e1e1e; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .btn { background-color: #00b06f; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Lanzando Roblox...</h1>
+    <p id="status">Espera un momento.</p>
+    <br>
+    <a id="manualLink" class="btn" href="#">Click si no abre</a>
+
+    <script>
+        // Obtener parámetros de la URL
+        const params = new URLSearchParams(window.location.search);
+        const placeId = params.get('placeId');
+        const jobId = params.get('gameInstanceId');
+
+        if (placeId && jobId) {
+            // Construir el deep link de Roblox
+            const robloxUri = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
+            
+            document.getElementById('manualLink').href = robloxUri;
+            document.getElementById('status').innerText = `Entrando al server: ${jobId}`;
+            
+            // Intentar abrir automáticamente
+            window.location.href = robloxUri;
+            
+            // Si estás en móvil, a veces se necesita un fallback
+            setTimeout(() => {
+                window.location.href = robloxUri;
+            }, 500);
+        } else {
+            document.getElementById('status').innerText = "❌ Error: Faltan datos (PlaceId o JobId).";
+        }
+    </script>
+</body>
+</html>
